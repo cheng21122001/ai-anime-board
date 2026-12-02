@@ -22,7 +22,7 @@ function frac(v) {
 }
 
 function bar(f) {
-  const segs = STAGES.map((k) => `<div class="seg ${k === f.stuck ? "cur" : ""}"><i style="width:${frac(f.stages[k]) * 100}%"></i></div>`).join("");
+  const segs = STAGES.map((k) => `<div class="seg ${k === f.stuck ? "cur" : ""}"><i style="width:${(f.bvid ? 1 : frac(f.stages[k])) * 100}%"></i></div>`).join("");
   const labels = STAGES.map((k) => `<span class="${k === f.stuck ? "cur" : ""}">${k}</span>`).join("");
   return `<div class="bar">${segs}</div><div class="bar-labels">${labels}</div>`;
 }
