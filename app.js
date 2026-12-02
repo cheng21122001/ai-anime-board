@@ -55,8 +55,7 @@ function home() {
       ${bar(f)}
       <div class="stuck">${stuckLine(f)}</div>
     </a>`).join("");
-  $app.innerHTML = `<h2>片单</h2>${list}<h2>最近出的（近 30 天）</h2>${days()}`;
-  bindThumbs();
+  $app.innerHTML = list;
 }
 
 function days() {

@@ -1,4 +1,4 @@
-const VERSION = 1;
+const VERSION = 2;
 const CACHE = "board-v" + VERSION;
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.png"];
 
