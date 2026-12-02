@@ -1,0 +1,10 @@
+{
+  "name": "AI动画总览",
+  "short_name": "动画总览",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#1d1f22",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

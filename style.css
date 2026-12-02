@@ -1,0 +1,104 @@
+:root {
+  --bg: #f3efe6;
+  --card: #fbf9f4;
+  --ink: #1d1f22;
+  --muted: #7a776f;
+  --line: #ddd6c8;
+  --red: #b23a2b;
+  --green: #4f7d6a;
+  --blue: #3f5f78;
+  --yellow: #c9a24a;
+  --empty: #e6e0d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a; --card: #202225; --ink: #e9e5dc; --muted: #8f8b82;
+    --line: #34363a; --empty: #2c2e31;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 8px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 10px;
+}
+header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+header .back { font-size: 15px; color: var(--blue); }
+header .built { margin-left: auto; font-size: 12px; color: var(--muted); }
+main { padding: 12px 16px 40px; max-width: 760px; margin: 0 auto; }
+h2 { font-size: 13px; color: var(--muted); font-weight: 500; margin: 22px 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* 片单 */
+.film { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+.film-head { display: flex; align-items: baseline; gap: 8px; }
+.film-head b { font-size: 16px; }
+.tag { font-size: 11px; padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; }
+.tag.进行中 { color: var(--red); }
+.tag.已发布 { color: var(--green); }
+.tag.已暂停 { color: var(--muted); }
+.film-head .src { margin-left: auto; font-size: 12px; color: var(--muted); }
+.bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 10px 0 4px; }
+.seg { height: 6px; border-radius: 2px; background: var(--empty); position: relative; overflow: hidden; }
+.seg i { position: absolute; inset: 0 auto 0 0; background: var(--green); }
+.seg.cur i { background: var(--red); }
+.bar-labels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; font-size: 11px; color: var(--muted); }
+.bar-labels span.cur { color: var(--red); font-weight: 600; }
+.stuck { font-size: 13px; margin-top: 6px; }
+
+/* 每日 */
+.day { margin-bottom: 14px; }
+.day-date { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.day-film { font-size: 13px; margin: 6px 0 4px; }
+.strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.thumb { flex: 0 0 auto; width: 112px; position: relative; }
+.thumb img, .thumb .noimg { width: 112px; height: 63px; object-fit: cover; border-radius: 4px; background: var(--empty); display: block; }
+.thumb .k { position: absolute; top: 3px; left: 3px; font-size: 10px; background: rgba(0,0,0,.6); color: #fff; padding: 0 4px; border-radius: 2px; }
+.thumb .n { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 片页 */
+.film-top { margin-bottom: 8px; }
+.film-top .meta { font-size: 12px; color: var(--muted); }
+.film-top .meta a { color: var(--blue); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 12px 0; position: sticky; top: 46px; background: var(--bg); z-index: 4; }
+.tabs button { flex: 1; background: none; border: 0; padding: 8px 0; font: inherit; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs button.on { color: var(--ink); border-color: var(--red); font-weight: 600; }
+.filters { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.filters button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 2px 10px; }
+.filters button.on { border-color: var(--ink); }
+.shot { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+.shot-head { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.shot-head b { font-size: 15px; }
+.kind { font-size: 11px; padding: 0 5px; border-radius: 3px; background: var(--empty); }
+.kind.动, .kind.说 { background: var(--blue); color: #fff; }
+.verdict { margin-left: auto; font-size: 12px; }
+.verdict.能用 { color: var(--green); }
+.verdict.不能用 { color: var(--red); }
+.verdict.未标注, .verdict.缺视频 { color: var(--yellow); }
+.shot .desc { margin: 4px 0; }
+.shot .lines { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+.shot .note { font-size: 12px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; margin-top: 6px; }
+.media { display: flex; gap: 6px; overflow-x: auto; margin-top: 6px; }
+.media img { height: 90px; border-radius: 4px; flex: 0 0 auto; }
+.vids { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.vids button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 4px; padding: 2px 8px; }
+video { width: 100%; border-radius: 4px; margin-top: 6px; background: #000; display: block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.grid figure { margin: 0; }
+.grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; background: var(--empty); }
+.grid figcaption { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text { white-space: pre-wrap; word-break: break-word; font-size: 14px; line-height: 1.8; }
+.text.log { font-size: 13px; }
+.jump { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 4px; padding: 2px 10px; margin-bottom: 8px; }
+
+#lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 20; display: flex; align-items: center; justify-content: center; }
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 100%; max-height: 100%; }
