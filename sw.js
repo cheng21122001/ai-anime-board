@@ -1,4 +1,4 @@
-const VERSION = 2;
+const VERSION = 3;
 const CACHE = "board-v" + VERSION;
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.png"];
 
@@ -16,7 +16,7 @@ self.addEventListener("fetch", (e) => {
   if (u.pathname.endsWith(".mp4")) return;
   // 数据和页面：先走网络，断网才用缓存
   if (u.pathname.includes("/data/") || SHELL.some((s) => u.pathname.endsWith(s.replace("./", "/")))) {
-    e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
     return;
   }
   // 图片：先用缓存

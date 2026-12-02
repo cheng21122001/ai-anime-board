@@ -213,4 +213,8 @@ function route() {
 window.addEventListener("hashchange", route);
 load().catch(() => { $app.innerHTML = `<p class="muted">数据没加载出来，刷新试试</p>`; });
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) location.reload(); });
+}
