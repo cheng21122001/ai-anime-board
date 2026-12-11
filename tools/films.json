@@ -1,7 +1,7 @@
 [
   {"slug": "laoshan", "title": "劳山道士", "dir": "劳山道士制作", "state": "进行中", "source": "聊斋志异·卷一"},
   {"slug": "huabi", "title": "画壁", "dir": "画壁制作", "state": "进行中", "source": "聊斋志异·卷一"},
-  {"slug": "zhongli", "title": "种梨", "dir": "种梨制作", "state": "进行中", "source": "聊斋志异·卷一"},
+  {"slug": "zhongli", "title": "种梨", "dir": "种梨制作", "state": "已发布", "bvid": "BV1CrC4z3EzU", "source": "聊斋志异·卷一"},
   {"slug": "shibian", "title": "尸变", "dir": "尸变制作", "state": "已发布", "source": "聊斋志异·卷一", "bvid": "BV1BSk8zzEVF"},
   {"slug": "meinv", "title": "梅女", "dir": "梅女制作", "state": "已发布", "source": "聊斋志异·卷七", "bvid": "BV1E2k8zrEU3"},
   {"slug": "xianggao", "title": "向杲", "dir": "向杲制作", "state": "已发布", "source": "聊斋志异·卷六", "bvid": "BV1uMCNzsEjA"},
