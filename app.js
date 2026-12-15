@@ -121,7 +121,7 @@ function film(slug, tab = "分镜", anchor = "") {
   ({ "分镜": paneShots, "素材": paneAssets, "原文": paneText, "日志": paneLog }[tab] || paneShots)(f, pane);
   if (anchor) {
     const el = document.getElementById("shot-" + anchor);
-    if (el) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -100); el.style.outline = "2px solid var(--red)"; }
+    if (el) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -100); el.style.outline = "2px solid var(--ink)"; }
   } else window.scrollTo(0, 0);
 }
 
