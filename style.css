@@ -1,19 +1,19 @@
 :root {
-  --bg: #f3efe6;
-  --card: #fbf9f4;
-  --ink: #1d1f22;
-  --muted: #7a776f;
-  --line: #ddd6c8;
-  --red: #b23a2b;
-  --green: #4f7d6a;
-  --blue: #3f5f78;
-  --yellow: #c9a24a;
-  --empty: #e6e0d3;
+  --bg: #e9edf1;
+  --card: #fdfeff;
+  --ink: #1b2230;
+  --muted: #6a7585;
+  --line: #d5dce5;
+  --red: #c4443a;
+  --green: #3c8466;
+  --blue: #3466ae;
+  --yellow: #c79a2e;
+  --empty: #e2e7ee;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #17181a; --card: #202225; --ink: #e9e5dc; --muted: #8f8b82;
-    --line: #34363a; --empty: #2c2e31;
+    --bg: #12161c; --card: #1a2029; --ink: #e5eaf1; --muted: #8893a3;
+    --line: #2a323d; --empty: #27303b; --blue: #7aa3e6; --red: #e0695e; --green: #6cbf98;
   }
 }
 * { box-sizing: border-box; }
@@ -102,3 +102,17 @@ video { width: 100%; border-radius: 4px; margin-top: 6px; background: #000; disp
 #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 20; display: flex; align-items: center; justify-content: center; }
 #lightbox[hidden] { display: none; }
 #lightbox img { max-width: 100%; max-height: 100%; }
+
+/* —— 灯箱上的动画纸：卡片顶上三个定位孔，标题用蓝铅笔色 —— */
+.film { position: relative; border-radius: 4px; padding-top: 22px; box-shadow: 0 1px 0 var(--line), 0 6px 18px -12px rgba(30, 50, 90, .35); }
+.film::before { content: ""; position: absolute; top: 8px; left: 50%; width: 64px; height: 6px; transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 3px 3px, var(--bg) 2.6px, transparent 3px) 0 0 / 6px 6px no-repeat,
+    linear-gradient(var(--bg), var(--bg)) 24px 0 / 16px 6px no-repeat,
+    radial-gradient(circle at 3px 3px, var(--bg) 2.6px, transparent 3px) 58px 0 / 6px 6px no-repeat;
+  border-radius: 3px; }
+.film-head b { color: var(--ink); letter-spacing: .02em; }
+header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+header h1 { color: var(--blue); letter-spacing: .06em; }
+h2 { color: var(--blue); letter-spacing: .08em; }
+.tag { border-radius: 2px; }
